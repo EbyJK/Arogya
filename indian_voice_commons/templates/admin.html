@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Admin Dashboard – Manage Recordings</h2>
+    <table class="record-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Filename</th>
+          <th>Language</th>
+          <th>Phrase</th>
+          <th>Accent</th>
+          <th>Approved</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in recordings %}
+        <tr>
+          <td>{{ r.id }}</td>
+          <td>
+            <a href="{{ url_for('static', filename='recordings/' + r.language + '/' + r.filename) }}" target="_blank">
+              {{ r.filename }}
+            </a>
+          </td>
+          <td>{{ r.language }}</td>
+          <td>{{ r.phrase }}</td>
+          <td>{{ r.accent }}</td>
+          <td>{{ '✅' if r.approved else '❌' }}</td>
+          <td>
+            {% if not r.approved %}
+              <a class="btn-approve" href="{{ url_for('approve', rec_id=r.id) }}">Approve</a>
+              <a class="btn-reject" href="{{ url_for('reject', rec_id=r.id) }}">Reject</a>
+            {% else %}
+              <span class="status-approved">Approved</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <br>
+    <a class="back-link" href="/">⬅ Back to Upload Page</a>
+  </div>
+</body>
+</html>
